@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Birthday Live"><link rel="apple-touch-icon" href="icon.png"><title>星光☆Live</title>
+<style>html,body{height:100%;margin:0;background:#100922;color:#f6e9ff;font:18px/1.7 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}body{display:grid;place-items:center;text-align:center}p{padding:0 24px}</style></head>
+<body><p id="say">✦ 正在準備舞台 ⋯</p><script>
+(async()=>{const say=t=>{document.getElementById('say').textContent=t}
+try{
+ const k=location.hash.slice(1);if(!/^[\w-]{22}$/.test(k))return say('請用完整的禮物連結打開喔 ✦')
+ const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
+ window.unseal=b=>crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},key,new Uint8Array(b,12))
+ const r=await fetch('page.bin');if(!r.ok)throw Error('net')
+ const b=await r.arrayBuffer();let page;try{page=new TextDecoder().decode(await window.unseal(b))}catch{return say('這條連結好像不完整，請重新複製一次 ✦')}
+ document.open();document.write(page);document.close()
+}catch(e){say('下載失敗，請檢查網路後重新整理。')}
+})()
+</script></body></html>
